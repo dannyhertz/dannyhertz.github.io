@@ -1,132 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Danny Hertz</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: #fafafa;
-      color: #333;
-    }
-    main {
-      text-align: center;
-      padding: 2rem;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    a {
-      color: #555;
-      text-decoration: none;
-      border-bottom: 1px solid #ccc;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    a:hover {
-      color: #000;
-      border-color: #000;
-    }
-    .making {
-      margin-top: 2.5rem;
-    }
-    .making-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #999;
-      margin-bottom: 0.75rem;
-    }
-    .apps {
-      display: flex;
-      gap: 1.25rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .app {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      border: none;
-      transition: transform 0.2s ease;
-    }
-    .app:hover {
-      transform: translateY(-3px);
-      color: #555;
-      border: none;
-    }
-    .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-      transition: box-shadow 0.2s ease;
-    }
-    .app:hover .app-icon {
-      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
-    }
-    .app-name {
-      font-size: 0.8rem;
-      color: #555;
-    }
-    img.app-icon {
-      display: block;
-      object-fit: cover;
-    }
-    .pug {
-      position: fixed;
-      bottom: -50px;
-      right: 20px;
-      width: 140px;
-      z-index: 10;
-      transition: bottom 0.4s ease;
-    }
-    .pug.hiding {
-      bottom: -200px;
-    }
-    @media (max-width: 600px) {
-      .pug {
-        width: 100px;
-        right: 10px;
-        bottom: -35px;
-      }
-      .pug.hiding {
-        bottom: -150px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Danny Hertz</title>
+<meta name="description" content="Danny Hertz makes small apps for iPhone: TinyBoard and Keepsake.">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Danny Hertz">
+<meta property="og:description" content="Small apps for iPhone.">
+<meta property="og:image" content="https://dannyhertz.com/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/keepsake/bricolage.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(/keepsake/bricolage.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--page:light-dark(#faf8f4,#131211);--ink:light-dark(#1a1714,#f4efe7);--quiet:light-dark(#736b61,#9c948a);--panel:light-dark(#f0ece4,#1e1c1a);--dot:light-dark(#e2571e,#ff7a3d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:1120px;padding:0 clamp(22px,4vw,40px);background:var(--page);color:var(--ink);font:18px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}h1,h2{font-family:Bricolage,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--dot)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+img{display:block}
+
+header{padding-top:clamp(72px,12vw,136px)}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.06;max-width:10em;text-wrap:balance}h1 span{color:var(--dot)}
+
+/* The two apps */
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,48px);padding:clamp(56px,7vw,84px) 0 clamp(64px,8vw,96px)}
+.look{height:430px;border-radius:24px;display:grid;place-items:center;align-content:center;overflow:clip;margin-bottom:24px}
+h2{font-size:25px;line-height:1.2;margin-bottom:4px}
+section p{color:var(--quiet);text-wrap:balance}section p+p{margin-top:12px;color:var(--ink)}section p :nth-child(2){margin-left:18px}section p span{color:var(--quiet)}
+.board{justify-items:stretch;justify-content:center;background:#000;color:#fff;gap:10px;padding:26px;grid-template-columns:min(100%,390px)}
+.board>img{margin:auto;border-radius:22px}
+.stop{background:#1c1c1e;border-radius:18px;padding:13px 16px;font-size:16px}
+.stop h3{margin:0 0 2px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px;min-height:26px}.stop h3 span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stop b{border-radius:99px;min-width:25px;height:25px;padding:0 7px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;line-height:1}
+.row{display:flex;align-items:center;gap:9px;line-height:30px}.row .to{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.times{display:flex;font-variant-numeric:tabular-nums;color:#8e8e93}.times span{width:40px;text-align:right}.times span:first-child{color:#fff;font-weight:600}
+.pile{background:var(--panel)}.pile>*{grid-area:1/1}
+.print{width:min(66%,280px);padding:9px 9px 34px;background:#fff;border-radius:5px;box-shadow:0 1px 2px #1a171426,0 12px 28px -12px #1a171459}
+.print:nth-child(1){rotate:-4deg}.print:nth-child(2){rotate:3deg}.print:nth-child(3){rotate:-.8deg}
+.print img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+
+footer{padding-bottom:clamp(40px,6vw,72px);color:var(--quiet)}
+@media(max-width:700px){main{grid-template-columns:1fr;gap:56px}.look{height:410px}.board{padding:18px}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Danny Hertz</h1>
-    <p><a href="mailto:me@dannyhertz.com">me@dannyhertz.com</a></p>
-
-    <div class="making">
-      <p class="making-label">making</p>
-      <div class="apps">
-        <a href="https://apps.apple.com/us/app/tinyboard-nyc/id6757965417" class="app">
-          <img src="tinyboard-icon.png" alt="TinyBoard" class="app-icon">
-          <span class="app-name">TinyBoard</span>
-        </a>
-      </div>
+<header><h1>Danny Hertz makes small apps for iPhone<span>.</span></h1></header>
+<main>
+  <section>
+    <div class="look board" id="board"><img src="/tinyboard-icon.png" alt="" width="96" height="96"></div>
+    <h2>TinyBoard</h2>
+    <p>New York's next trains and buses, on one small board.</p>
+    <p><a href="https://apps.apple.com/us/app/tinyboard-nyc/id6757965417">App Store</a> <a href="https://tinyboard.nyc">Try it here</a></p>
+  </section>
+  <section>
+    <div class="look pile">
+      <span class="print"><img src="/keepsake/img/lab.jpg" alt=""></span>
+      <span class="print"><img src="/keepsake/img/apples.jpg" alt=""></span>
+      <span class="print"><img src="/keepsake/img/beach.jpg" alt=""></span>
     </div>
-  </main>
-  <img src="pug.png" alt="Pug" class="pug" id="pug">
-  <script>
-    const pug = document.getElementById('pug');
-    pug.addEventListener('mouseenter', () => {
-      pug.classList.add('hiding');
-      setTimeout(() => pug.classList.remove('hiding'), 2000);
-    });
-  </script>
+    <h2>Keepsake</h2>
+    <p>The photos you took on this day, one small pile at a time.</p>
+    <p><a href="/keepsake">Take a look</a> <span>Coming soon</span></p>
+  </section>
+</main>
+<footer><a href="mailto:me@dannyhertz.com">me@dannyhertz.com</a></footer>
+
+<script>
+{
+// Three of TinyBoard's own featured stops, live. Until they are read, its icon stands there.
+const el=(tag,name,text)=>{ const e=document.createElement(tag); e.className=name; e.textContent=text??''; return e; };
+const badge=b=>{ const e=el('b','',b.textContent); e.style.background=b.style.background; e.style.color=b.style.color; return e; };
+const board=async()=>{
+  if(document.hidden) return;
+  let stops=[];
+  try{ const r=await fetch('https://tinyboard.nyc/featured'); if(r.ok) stops=[...new DOMParser().parseFromString(await r.text(),'text/html').querySelectorAll('.card')]; }catch{}
+  const shown=stops.slice(0,3).map(s=>{
+    const e=el('div','stop'), h=el('h3',''); h.append(el('span','',s.querySelector('.name')?.textContent),...[...s.querySelectorAll('.marks b')].slice(0,4).map(badge)); e.append(h);
+    [...s.querySelectorAll('.row')].slice(0,2).forEach(r=>{
+      const row=el('div','row'), t=el('span','times'), b=r.querySelector('b'); if(b) row.append(badge(b));
+      t.append(...[...r.querySelectorAll('.times span')].slice(0,3).map(x=>el('span','',x.textContent))); row.append(el('span','to',r.querySelector('.dir')?.textContent),t); e.append(row);
+    }); return e; });
+  if(shown.length) document.getElementById('board').replaceChildren(...shown);
+};
+board(); setInterval(board,30000);
+}
+</script>
 </body>
 </html>
