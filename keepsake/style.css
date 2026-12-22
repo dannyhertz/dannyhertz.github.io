@@ -1,0 +1,29 @@
+@font-face{font-family:Bricolage;src:url(bricolage.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;
+--top:light-dark(#fffdf9,#1c1915);--paper:light-dark(#f7f3ec,#161310);--deep:light-dark(#efe9df,#110f0c);
+--ink:light-dark(#1a1714,#f5efe6);--on-ink:light-dark(#fff,#1a1714);--quiet:light-dark(#6b6257,#a69c8f);
+--surface:light-dark(#fff,#27231e);--dot:light-dark(#dad3c7,#403a33);--now:light-dark(#e5431f,#ff5c38);
+--panel:light-dark(#1a1714,#27231e);--on-panel:light-dark(#fff,#f5efe6);
+--shade:light-dark(#1a171433,#000a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.big{font-family:Bricolage,system-ui,sans-serif;font-weight:800;font-optical-sizing:auto;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--now);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header,footer{display:flex;align-items:center;gap:24px}
+header{padding-block:22px}header nav{margin-left:auto}
+nav{display:flex;gap:6px}nav a{padding:10px 12px;text-decoration:none;border-radius:99px;font-weight:500}nav a:hover{background:var(--dot)}
+/* The logo: the K on a print that lies on a second one, in the app's own proportions. */
+.logo{display:inline-flex;align-items:flex-end;font:800 27px/1 Bricolage,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;gap:.07em}
+.logo b{position:relative;width:1.09em;height:1.37em;margin-bottom:-.1em}
+.logo b::before,.logo b::after{content:"";position:absolute;inset:0;border-radius:.07em;background:#fff;box-shadow:0 .03em .07em #1a17144d}
+.logo b::before{rotate:-7deg}.logo b::after{rotate:3deg;background:linear-gradient(#d03a1b,#d03a1b) .075em .075em/calc(100% - .15em) calc(100% - .35em) no-repeat #fff}
+.logo i{position:absolute;inset:0 0 .2em;z-index:1;display:grid;place-items:center;color:#fff;font-style:normal}
+footer{padding-block:36px;color:var(--quiet);flex-wrap:wrap;font-size:15px}footer nav{margin-left:auto}
+/* The plain pages. */
+.page{max-width:660px;padding-block:32px 72px}.page h1{font-size:clamp(38px,8vw,56px);margin-bottom:24px}
+.page h2{font:600 20px/1.3 -apple-system,system-ui,sans-serif;letter-spacing:0;margin:36px 0 6px}.page p+p{margin-top:14px}.page small{color:var(--quiet)}
+.faq{background:var(--surface);border-radius:24px;padding:6px 24px 26px}.faq h2{margin-top:22px;font-size:18px}.faq h2:not(:first-child){border-top:1px solid var(--dot);padding-top:20px}

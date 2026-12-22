@@ -1,31 +1,188 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepsake: Help</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keepsake: your photos, on this day</title>
+<meta name="description" content="The photos you took on this day in earlier years, one small pile at a time. Keep the good ones, let the rest go, and get your storage back.">
+<meta name="theme-color" content="#fffdf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Keepsake">
+<meta property="og:description" content="Your photos, on this day. Keep the good ones, let the rest go.">
+<meta property="og:image" content="https://dannyhertz.com/keepsake/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/keepsake/img/icon.png">
+<link rel="apple-touch-icon" href="/keepsake/img/icon.png">
+<link rel="preload" href="/keepsake/bricolage.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/keepsake/style.css">
 <style>
-  :root { color-scheme: light dark; --paper: #f6f1e9; --ink: #1b1714; --quiet: #6b6259; }
-  @media (prefers-color-scheme: dark) { :root { --paper: #14110e; --ink: #f6eee3; --quiet: #a89e92; } }
-  body { margin: 0 auto; max-width: 38rem; padding: 3rem 1.25rem; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 -apple-system, system-ui, sans-serif; }
-  h1 { font-size: 2rem; line-height: 1.15; } h2 { font-size: 1.15rem; margin-top: 2rem; }
-  a { color: inherit; } small { color: var(--quiet); }
+.hero{overflow-x:clip;background:linear-gradient(var(--top),var(--deep));padding-bottom:56px}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,6vw,90px);align-items:center}
+.first h1{font-size:clamp(46px,7.4vw,104px)}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--quiet);margin-top:22px;max-width:29em}
+.soon{display:inline-block;margin-top:28px;padding:13px 22px;border-radius:99px;background:var(--ink);color:var(--on-ink);font-weight:600}
+/* The pile */
+.play{display:grid;gap:16px;user-select:none;-webkit-user-select:none}
+.play .day{display:flex;align-items:baseline;gap:10px}.play .day strong{font:800 26px/1 Bricolage,system-ui;letter-spacing:-.02em}.play .day span{color:var(--quiet);font-size:15px}
+.table{display:grid;aspect-ratio:1/1.1;place-items:center}
+.table>*{grid-area:1/1}
+.print{width:88%;padding:3.2%;padding-bottom:0;background:#fff;color:#1a1714;border-radius:10px;box-shadow:0 1px 2px var(--shade),0 14px 34px -10px var(--shade);touch-action:pan-y;transition:transform .45s cubic-bezier(.2,.9,.25,1.12),opacity .3s;cursor:grab;position:relative;will-change:transform}
+.print.held{transition:none;cursor:grabbing}.print.gone{transition:transform .42s cubic-bezier(.3,.5,.6,1),opacity .42s;pointer-events:none}
+.print img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;pointer-events:none}
+.print p{display:flex;justify-content:space-between;padding:3.4% 1% 4%;font-size:15px;line-height:1.3}.print p b{font-weight:600}.print p span{color:#6b6257}
+.mark{position:absolute;inset:0 0 12%;display:grid;place-items:center;opacity:0;pointer-events:none}
+.mark svg{width:92px;height:92px;padding:24px;border-radius:50%;background:#1a1714d9;color:#fff}
+svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--dot);transition:background .3s}.steps .did{background:var(--ink)}.steps .now{background:var(--now)}
+.acts{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px}
+.acts button{height:52px;border-radius:99px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--surface);box-shadow:0 1px 3px var(--shade);transition:scale .15s}.acts button:active{scale:.96}
+.acts svg{width:20px}.acts .keep{background:var(--ink);color:var(--on-ink)}.acts button:disabled{opacity:.4;cursor:default}
+/* The ending */
+.end{width:100%;display:grid;gap:22px;visibility:hidden;opacity:0;transition:opacity .4s}.over .end{visibility:visible;opacity:1}
+.fan{display:flex;justify-content:center;height:170px;align-items:center}
+.fan img{width:34%;border:6px solid #fff;border-radius:8px;box-shadow:0 8px 20px -6px var(--shade);margin-inline:-3.5%}
+.sum{background:var(--panel);color:var(--on-panel);border-radius:26px;padding:26px}
+.sum .big{font-size:54px}.sum p{opacity:.75;margin:6px 0 20px}.sum button{width:100%;height:52px;border-radius:99px;background:var(--on-panel);color:var(--panel);font-weight:600}
+section{padding-block:clamp(72px,10vw,140px)}
+section h2{font-size:clamp(38px,5.6vw,76px)}section .lead{margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,100px);align-items:center}
+/* Clean Up */
+.dark{background:#1a1714;color:#f5efe6;--quiet:#a69c8f}
+.dark .big{font-size:clamp(76px,12vw,164px);font-variant-numeric:tabular-nums;white-space:nowrap}.dark .big small{font-size:.36em;margin-left:.12em}
+.rows{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.rows button{width:100%;text-align:left;padding:14px 18px;border-radius:18px;background:#27231e;display:grid;grid-template-columns:1fr auto;gap:10px 12px;font-weight:600}
+.rows button span{color:#a69c8f;font-weight:400;font-variant-numeric:tabular-nums}
+.rows i{grid-column:1/-1;height:8px;border-radius:9px;background:#f5efe6;transform-origin:left;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.rows [aria-pressed=true] i{transform:scaleX(0)!important}.rows [aria-pressed=true] span{color:#f5efe6}
+.rows button:hover{background:#322d27}
+.note{font-size:14px;color:var(--quiet);margin-top:16px}
+/* The year */
+.year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px clamp(16px,2.6vw,36px);margin-top:56px}
+.year h3{font-size:16px;font-weight:600;margin:0 0 10px}.year .now h3{color:var(--now)}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,.55vw,7px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot)}.dots .t{background:var(--ink)}.dots .n{background:var(--now);transition:background .6s}
+.top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}.top p{max-width:25em}
+/* Private, and what it costs */
+.private{background:#d03a1b;color:#fff;text-align:center}.private h2{font-size:clamp(46px,9vw,128px);max-width:10em;margin-inline:auto}.private p{font-size:19px;max-width:32em;margin:28px auto 0}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.cost>div{background:var(--surface);border-radius:28px;padding:32px}.cost .big{font-size:clamp(44px,5.6vw,72px);margin-bottom:14px}.cost p{color:var(--quiet)}
+@media(max-width:820px){.first,.two{grid-template-columns:minmax(0,1fr)}.first{gap:30px}.play{width:min(100%,440px);margin-inline:auto}.lead{margin-top:14px}.soon{margin-top:20px}.year{grid-template-columns:repeat(3,minmax(0,1fr))}.cost{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{padding-block:14px}.first{gap:18px}.soon{padding:0;margin-top:10px;background:none;color:var(--now)}.table{aspect-ratio:1/1.03}.play{gap:12px}.hero{padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;scroll-behavior:auto!important}}
 </style>
-<h1>Help with Keepsake</h1>
+</head>
+<body>
+<div class="hero">
+  <header class="wrap"><a class="logo" href="/keepsake" aria-label="Keepsake"><b><i>K</i></b>eepsake</a><nav><a href="/keepsake/help">Help</a><a href="/keepsake/privacy">Privacy</a></nav></header>
+  <div class="wrap first">
+    <div>
+      <h1>Your photos, on this day</h1>
+      <p class="lead">A small pile every day: what you took on this date in earlier years. Keep the good ones and let the rest go.</p>
+      <span class="soon">Coming soon to iPhone</span>
+    </div>
+    <div class="play" id="play">
+      <div class="day"><strong id="date">Today</strong><span id="left" aria-live="polite"></span></div>
+      <div class="table" id="table">
+        <div class="end" id="end"><div class="fan" id="fan"></div><div class="sum"><div class="big" id="freed"></div><p id="freedline"></p><button id="go"></button></div></div>
+      </div>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+      <div class="acts">
+        <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button id="letgo"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Let Go</button>
+        <button id="keep" class="keep"><svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>Keep</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-<h2>I deleted a photo by mistake</h2>
-<p>Open Photos, then Recently Deleted. Photos stay there for up to 30 days.</p>
+<section class="dark"><div class="wrap two">
+  <div>
+    <h2>Get your space back</h2>
+    <p class="lead">Clean Up gathers what fills a phone: ten shots of one sunset, old screenshots, videos you never watched. Tap a pile to clear it.</p>
+    <div class="big" style="margin-top:36px" aria-live="polite"><span id="gb">0.0</span><small>GB back</small></div>
+  </div>
+  <div><ul class="rows" id="rows"></ul><p class="note">An example phone. In the app you see every photo first, and nothing is deleted until you confirm.</p></div>
+</div></section>
 
-<h2>My storage didn't change</h2>
-<p>Photos in Recently Deleted still take up room. Empty it to get the space back now.</p>
+<section><div class="wrap">
+  <div class="top"><h2>Tidy up,<br>day by day</h2><p class="lead">Every day you finish fills in a dot. Miss one, and it's still there next year.</p></div>
+  <div class="year" id="year"></div>
+</div></section>
 
-<h2>What is free?</h2>
-<p>Your daily photos, always. Clean Up is free for your first 5 GB, then it is a yearly plan or one payment.</p>
+<section class="private"><div class="wrap"><h2>Your photos never leave your phone</h2><p>No account and no ads. Finding similar shots and people happens on your iPhone. <a href="/keepsake/privacy">Read exactly what the app sends</a></p></div></section>
 
-<h2>I paid, but the app doesn't know</h2>
-<p>In Keepsake, open Settings, then Plan, then Restore. Use the Apple Account you bought it with.</p>
+<section><div class="wrap">
+  <h2>Free every day</h2>
+  <div class="cost">
+    <div><div class="big">$0</div><p>Your daily photos, always. And the first 5 GB you clear in Clean Up.</p></div>
+    <div><div class="big">$19.99 a year</div><p>For as much Clean Up as you like. Or pay $39.99 once and keep it forever.</p></div>
+  </div>
+</div></section>
+<footer class="wrap"><span>Made by <a href="/">Danny Hertz</a></span><nav><a href="/keepsake/help">Help</a><a href="/keepsake/privacy">Privacy</a><a href="mailto:keepsake@dannyhertz.com">Email</a></nav></footer>
 
-<h2>How do I cancel?</h2>
-<p>In Keepsake, open Settings, then Plan. Or in your iPhone's Settings, tap your name, then Subscriptions.</p>
+<script>
+{
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const now=new Date(), Y=now.getFullYear();
+const photos=[['pug',1,3.1,'A small black pug in a red coat'],['cheers',2,2.8,'Friends raising glasses of wine'],['mountains',3,5.4,'Mountains above the clouds at dawn'],['pizza',5,2.4,'A pug eating a slice of pizza'],['concert',6,4.9,'Confetti over a concert crowd'],['coffee',8,2.6,'Three cups of coffee meeting'],['birthday',9,2.2,'A birthday cake with lit candles']]
+  .map(([name,ago,mb,alt])=>({name,ago,mb,alt,src:`/keepsake/img/${name}.jpg`}));
+const trash=$('letgo').firstElementChild.outerHTML, check=$('keep').firstElementChild.outerHTML;
+$('date').textContent=now.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+const cards=photos.map((p,i)=>{
+  const e=document.createElement('article'); e.className='print'; e.style.zIndex=photos.length-i;
+  e.innerHTML=`<img src="${p.src}" alt="${p.alt}" draggable="false"><p><b>${Y-p.ago}</b><span>${p.ago===1?'1 year ago':p.ago+' years ago'}</span></p><div class="mark">${check}</div><div class="mark">${trash}</div>`;
+  $('table').append(e); return e;
+});
+const tilt=[1.6,-4.4,4.8,-2.6,3.8,-4,1.8];
+let kept=[], deleted=false;                       // one answer a photo, in order: true is keep
+const place=()=>{
+  const n=kept.length, over=n===cards.length, go=kept.filter(k=>!k).length;
+  cards.forEach((e,i)=>{
+    const d=i-n; e.classList.toggle('gone',d<0); e.inert=d!==0; [...e.querySelectorAll('.mark')].forEach(m=>m.style.opacity=0);
+    e.style.opacity=d<0||d>3?0:1;
+    e.style.transform=d<0?`translate(${kept[i]?'':'-'}min(75vw,820px),-30px) rotate(${kept[i]?22:-22}deg)`:`translate(${d*(i%2?13:-11)}px,${d*6}px) rotate(${tilt[i]}deg) scale(${1-d*.02})`;
+  });
+  $('steps').innerHTML=cards.map((_,i)=>`<i class="${i<n?'did':i===n?'now':''}"></i>`).join('');
+  $('left').textContent=over?`${n-go} kept · ${go} let go`:`${n===0?cards.length:cards.length-n} left`;
+  $('keep').disabled=$('letgo').disabled=over; $('undo').disabled=!n||deleted;
+  $('play').classList.toggle('over',over); $('end').inert=!over;
+  if(over){
+    const f=photos.filter((_,i)=>kept[i]), show=f.slice(0,4), mb=photos.reduce((s,p,i)=>s+(kept[i]?0:p.mb),0).toFixed(1);
+    $('fan').innerHTML=show.map((p,i)=>`<img src="${p.src}" alt="" style="rotate:${(i-(show.length-1)/2)*7}deg">`).join('');
+    $('freed').textContent=go?`${mb} MB`:'All tidy';
+    $('freedline').textContent=!go?'You kept every one.':deleted?'lighter. Same time tomorrow?':`lighter when you let ${go===1?'1 photo':go+' photos'} go`;
+    $('go').textContent=go&&!deleted?`Delete ${go===1?'1 Photo':go+' Photos'}`:'Start Over';
+  }
+  const t=document.querySelector('.dots .n'); if(t) t.style.background=over&&(deleted||!go)?'var(--ink)':'';
+};
+const answer=k=>{ if(kept.length<cards.length){ kept.push(k); place(); } };
+$('keep').onclick=()=>answer(true); $('letgo').onclick=()=>answer(false);
+$('undo').onclick=()=>{ kept.pop(); place(); };
+$('go').onclick=()=>{ if(kept.includes(false)&&!deleted) deleted=true; else { kept=[]; deleted=false; } place(); };
+const lean=(e,x,y=0)=>{ const i=cards.indexOf(e); e.style.transform=`translate(${x}px,${y}px) rotate(${tilt[i]+x/22}deg)`; const m=e.querySelectorAll('.mark'); m[0].style.opacity=Math.min(1,Math.max(0,x/90)); m[1].style.opacity=Math.min(1,Math.max(0,-x/90)); };
+let drag=null, touched=false;
+$('table').addEventListener('pointerdown',ev=>{ const e=ev.target.closest('.print'); if(!e||cards.indexOf(e)!==kept.length||ev.button) return; touched=true; e.setPointerCapture(ev.pointerId); e.classList.add('held'); drag={e,x:ev.clientX,y:ev.clientY,last:ev.clientX,t:ev.timeStamp,v:0,dx:0}; });
+$('table').addEventListener('pointermove',ev=>{ if(!drag) return; const dt=Math.max(1,ev.timeStamp-drag.t); drag.v=.6*drag.v+.4*(ev.clientX-drag.last)/dt; drag.last=ev.clientX; drag.t=ev.timeStamp; drag.dx=ev.clientX-drag.x; lean(drag.e,drag.dx,(ev.clientY-drag.y)*.35); });
+const drop=ev=>{ if(!drag) return; const {e,dx,v}=drag; drag=null; e.classList.remove('held'); const flick=ev.type==='pointerup'&&(Math.abs(dx)>90||(Math.abs(v)>.45&&Math.abs(dx)>20&&v*dx>0)); flick?answer(dx>0):place(); };
+$('table').addEventListener('pointerup',drop); $('table').addEventListener('pointercancel',drop);
+addEventListener('keydown',ev=>{ if(ev.target.closest('a,input')||ev.metaKey||ev.altKey||ev.ctrlKey||$('play').getBoundingClientRect().bottom<80) return; if(ev.key==='ArrowRight') answer(true); if(ev.key==='ArrowLeft') answer(false); });
 
-<h2>Something else?</h2>
-<p>Write to <a href="mailto:keepsake@dannyhertz.com">keepsake@dannyhertz.com</a>. See also <a href="/keepsake/privacy">what leaves your phone</a>.</p>
+// Clean Up: how much each pile holds, in GB, on a made-up phone.
+const piles=[['Big videos',14.2],['Similar shots',8.4],['Screen recordings',3.6],['Screenshots',2.1],['Short clips',.9]];
+$('rows').innerHTML=piles.map(([n,g],i)=>`<li><button aria-pressed="${i===1}">${n}<span></span><i style="transform:scaleX(${g/14.2})"></i></button></li>`).join('');
+const rows=[...$('rows').querySelectorAll('button')]; let shown=0, run=0;
+const count=()=>{ const to=rows.reduce((s,b,i)=>s+(b.ariaPressed==='true'?piles[i][1]:0),0), from=shown, t0=performance.now(), me=++run;
+  rows.forEach((b,i)=>b.querySelector('span').textContent=b.ariaPressed==='true'?'Cleared':piles[i][1]+' GB');
+  const step=t=>{ if(me!==run) return; const k=calm?1:Math.min(1,Math.max(0,(t-t0)/500)); shown=from+(to-from)*(1-(1-k)**3); $('gb').textContent=shown.toFixed(1); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+rows.forEach(b=>b.onclick=()=>{ b.ariaPressed=b.ariaPressed!=='true'; count(); }); count();
+
+// The year: a dot a day. The filled ones are made up; today is the visitor's own.
+$('year').innerHTML=Array.from({length:12},(_,m)=>{ const days=new Date(2024,m+1,0).getDate(), here=m===now.getMonth();
+  return `<div class="${here?'now':''}"><h3>${new Date(2024,m,1).toLocaleDateString('en-US',{month:'long'})}</h3><div class="dots">${Array.from({length:days},(_,d)=>{ const today=here&&d+1===now.getDate(), past=m<now.getMonth()||(here&&d+1<now.getDate()); return `<i class="${today?'n':past&&Math.abs(Math.sin((m*31+d+1)*12.9898)*43758.5453)%1<.42?'t':''}"></i>`; }).join('')}</div></div>`; }).join('');
+place();
+// Once, the top photo leans right and left: it can be moved.
+if(!calm) setTimeout(()=>{ if(touched||kept.length) return; const e=cards[0]; lean(e,64); setTimeout(()=>{ if(!touched&&!kept.length) lean(e,-64); },520); setTimeout(()=>{ if(!touched&&!kept.length) place(); },1040); },1100);
+}
+</script>
+</body>
+</html>
