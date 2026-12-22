@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepsake: Privacy</title>
+<style>
+  :root { color-scheme: light dark; --paper: #f6f1e9; --ink: #1b1714; --quiet: #6b6259; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #14110e; --ink: #f6eee3; --quiet: #a89e92; } }
+  body { margin: 0 auto; max-width: 38rem; padding: 3rem 1.25rem; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 2rem; line-height: 1.15; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  a { color: inherit; } small { color: var(--quiet); }
+</style>
+<h1>Your photos never leave your phone</h1>
+<p>Keepsake looks at your photos on your phone and nowhere else. Finding similar shots, screenshots and people all happens there. There is no account, there are no ads, and we don't sell or share data.</p>
+
+<h2>What the app does send</h2>
+<p><strong>Usage counts and crash reports.</strong> How often things are used ("a pile was finished, 12 kept, 5 let go"), the app and iOS version, the kind of iPhone, whether a plan was bought, and what went wrong when something breaks. They carry a random id, not your name. They go to PostHog, which processes them for us. Never a photo, a file name, a place, a person or a caption.</p>
+<p><strong>The daily reminder, if you turn it on.</strong> Our server, run on Cloudflare, keeps the time, your time zone, a random id for your phone and the address Apple gives us to send it to. Turning the reminder off deletes the time and time zone. The id and the address stay until a reminder can no longer reach your phone, or until you ask us to delete them.</p>
+<p><strong>Place names.</strong> To write "Lisbon" under a photo, the app asks Apple for the name of a rough area, about a kilometer wide. It says nothing about the photo.</p>
+<p><strong>Purchases.</strong> Apple handles them. We never see your payment details.</p>
+
+<h2>On your phone</h2>
+<p>What you kept and let go is saved on your phone. Deleting the app deletes it. Two things stay in the phone's keychain: the random id, and how much of the free amount you have used.</p>
+
+<h2>Questions, or want your data deleted?</h2>
+<p>Write to <a href="mailto:keepsake@dannyhertz.com">keepsake@dannyhertz.com</a>.</p>
+<p><small>December 22, 2026</small></p>
