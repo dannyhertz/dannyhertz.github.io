@@ -124,7 +124,7 @@ section h2{font-size:clamp(38px,5.6vw,76px)}section .lead{margin-top:18px}
 {
 const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now=new Date(), Y=now.getFullYear();
-const photos=[['pug',1,3.1,'A small black pug in a red coat'],['cheers',2,2.8,'Friends raising glasses of wine'],['mountains',3,5.4,'Mountains above the clouds at dawn'],['pizza',5,2.4,'A pug eating a slice of pizza'],['concert',6,4.9,'Confetti over a concert crowd'],['coffee',8,2.6,'Three cups of coffee meeting'],['birthday',9,2.2,'A birthday cake with lit candles']]
+const photos=[['blanket',2,3.1,'A black pug wrapped in a crochet blanket'],['pie',3,2.8,'A man holding a lattice pie crust'],['lab',4,3.4,'A yellow lab lying on a rug'],['apples',5,5.4,'A man in a field with a bag of apples'],['club',7,2.6,'Friends cheering on a night out'],['beach',8,4.9,'Arms out above a beach'],['band',13,2.2,'A band playing on stage']]
   .map(([name,ago,mb,alt])=>({name,ago,mb,alt,src:`/keepsake/img/${name}.jpg`}));
 const trash=$('letgo').firstElementChild.outerHTML, check=$('keep').firstElementChild.outerHTML;
 $('date').textContent=now.toLocaleDateString('en-US',{month:'long',day:'numeric'});
